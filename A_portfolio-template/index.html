@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .image-container {
+  /* এটি ছবি এবং রিংকে ধারণ করবে */
+  position: relative; /* ভেতরের উপাদানগুলিকে পজিশন করার জন্য */
+  width: 330px; /* আপনার ছবির প্রস্থ অনুযায়ী সেট করুন */
+  height: 330px; /* আপনার ছবির উচ্চতা অনুযায়ী সেট করুন, বৃত্তাকার করার জন্য প্রস্থের সমান রাখুন */
+  border-radius: 50%; /* কন্টেইনারটিকে বৃত্তাকার করে */
+  overflow: hidden; /* কন্টেইনারের বাইরে চলে যাওয়া অংশগুলি লুকানোর জন্য */
+  display: flex; /* ছবিকে সেন্টারে আনার জন্য */
+  justify-content: center;
+  align-items: center;
+  background-color: white; /* কন্টেইনারের নিজস্ব ব্যাকগ্রাউন্ড কালার, যদি থাকে */
+}
+
+.image-container img {
+  /* আপনার ছবির স্টাইল */
+  width: 300px; /* কন্টেইনারের মধ্যে ফিট করার জন্য */
+  height: 300px; /* কন্টেইনারের মধ্যে ফিট করার জন্য */
+  display: block;
+  object-fit: contain; /* ছবিটি যাতে কন্টেইনারের মধ্যে ঠিকভাবে ফিট হয় এবং ক্রপ না হয় */
+  border-radius: 50%; /* ছবিটিকেও বৃত্তাকার করে */
+  justify-self: center;
+  background-color: blueviolet;
+  /* ছবির সাথে রিংয়ের মধ্যে সামান্য ফাঁকা স্থান তৈরি করার জন্য */
+  /* padding: 10px;  অথবা একটি ছোট মার্জিনও ব্যবহার করতে পারেন */
+}
+
+.image-container::before {
+  /* সবুজ রিং তৈরি করার জন্য pseudo-element ব্যবহার করা হয়েছে */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 8px solid blueviolet; /* সবুজ রঙ এবং রিংয়ের পুরুত্ব (১৫px) */
+  border-radius: 50%; /* বৃত্তাকার রিং তৈরি করে */
+  box-sizing: border-box; /* বর্ডার যাতে আকারের মধ্যে থাকে */
+  pointer-events: none; /* রিংয়ের উপর ক্লিক ইভেন্ট এড়াতে */
+  z-index: 1; /* ছবিটি যাতে রিংয়ের উপরে থাকে */
+}
+
+</style>
+<body>
+<div class="image-container">
+  <img src="profile.png" alt="আপনার ছবি">
+</div>
+
+</body>
+</html>
