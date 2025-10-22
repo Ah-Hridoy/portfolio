@@ -136,7 +136,7 @@
                 </div>
                 <div class="image-container">
                     @foreach ($profiles as $profile)
-                    <img src="{{ asset('storage/'.$profile->profile_image) }}" alt="">
+                         <img src="{{ asset('storage/'.$profile->profile_image) }}" alt="">
                     @endforeach
                 </div>
             </div>
@@ -147,11 +147,11 @@
             <h2 class="section__title">About Me</h2>
             <span class="section__subtitle">My introduction</span>
 
+            @foreach ($profiles as $profile)
             <div class="about_container container grid">
                 <img src="{{ asset('storage/'.$profile->picture_2) }}" alt="" class="about_img">
 
                 <div class="about_data">
-                    @foreach ($profiles as $profile)
                     <p class="about_description">
                         {{ $profile->description }}
                     </p>
